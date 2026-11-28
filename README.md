@@ -1,6 +1,6 @@
 # Di Hu
 
-**Full-stack scientist building autonomous labs with agentic science and physical AI.**
+**I bridge the embodiment gap in the lab. I turn bench expertise into robotic workflows and build benchmarks to see which steps run reliably enough to scale.**
 
 I build RL environments, evals and robot benchmarks for biology, and I check each score the way a wet lab checks an assay: controls that separate, traps that fail, repeats that agree. Did the robot actually load the plate? Did the agent choose the right analysis? Would the reward catch the mistake a bench scientist would catch?
 
