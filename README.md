@@ -4,7 +4,7 @@
 
 I build RL environments, evals and robot benchmarks for biology, and I check each score the way a wet lab checks an assay: controls that separate, traps that fail, repeats that agree. Did the robot actually load the plate? Did the agent choose the right analysis? Would the reward catch the mistake a bench scientist would catch?
 
-[Projects by theme](PROJECTS.md) / [The argument behind the work](THESIS.md) / [LinkedIn](https://www.linkedin.com/in/di-hu-phd-4049401a5/)
+[Project results](#project-results) / [Projects by theme](PROJECTS.md) / [The argument behind the work](THESIS.md) / [LinkedIn](https://www.linkedin.com/in/di-hu-phd-4049401a5/)
 
 I earned my PhD at Oxford and co-first-authored [a paper in *Nature Communications*](https://doi.org/10.1038/s41467-025-58137-2), which I later turned into [6 evaluation tasks for AI agents](https://github.com/di-omics/epigenomics-evals). My background is in wet-lab work, single-cell and low-input genomics, automation, and ML. Most recently I built an automated biology lab from an empty bench in 3 weeks: more than 10x daily compound testing, and assay CV from about 6% to under 1%.
 
@@ -35,7 +35,10 @@ The lab side of this work is one path, with a public repository for each step.
 5. **Grade the agent on the run, not only on the analysis.** 6 liquid-handling tasks whose graders are checked by 61 scripted controls. [lab-automation-evals](https://github.com/di-omics/lab-automation-evals)
 6. **Hold the science to the same bar.** 18 analysis decisions from 4 papers I co-authored, as evaluation tasks, each with scripted controls that test its grader: 6 in [epigenomics-evals](https://github.com/di-omics/epigenomics-evals), 12 in [agentic-science-evals](https://github.com/di-omics/agentic-science-evals)
 
-Beside this path sit 2 more instrument projects. In [agentic-lcms-hplc-nmr](https://github.com/di-omics/agentic-lcms-hplc-nmr), an agent requests LC-MS, HPLC and NMR measurements by naming an approved method, with simulators standing in for the instruments and their software ([run page](https://di-omics.github.io/agentic-lcms-hplc-nmr/demo/)). [plr-lab-world](https://github.com/di-omics/plr-lab-world) shows how software reaches 9 instrument stations of a lab hall, all simulated, with the 27 recorded runs replayed step by step ([replay](https://di-omics.github.io/plr-lab-world/replay.html)).
+### Recorded simulations
+
+- **Analytical instruments.** Start with four samples at HPLC screening and follow the selected samples through LC-MS and NMR. See how the workflow catches a swapped vial and when a lost reply needs an operator. [View the run](https://di-omics.github.io/agentic-lcms-hplc-nmr/demo/) / [Repository](https://github.com/di-omics/agentic-lcms-hplc-nmr)
+- **Lab stations.** Replay 27 runs across nine simulated instrument stations. Each station has a clean run, a lost reply and an instrument error. [Replay the runs](https://di-omics.github.io/plr-lab-world/replay.html) / [Repository](https://github.com/di-omics/plr-lab-world)
 
 Most of the public work here runs in simulation, and each repository says so.
 
@@ -46,19 +49,45 @@ Every public result here is simulated unless its README says otherwise. The run 
 
 </details>
 
+## Project results
+
 <details>
-<summary><b>Current projects and results</b></summary>
+<summary><b>Scientific benchmarks</b></summary>
+
+| Project | Question | Result so far |
+| --- | --- | --- |
+| [sc-controls](https://github.com/di-omics/sc-controls) | Do a benchmark task's own controls separate when they are run as code? | 1 scBench task of 195, on the public copy of its data: the method the task notes call correct passes, and the per-cell t-test fails |
+| [epigenomics-evals](https://github.com/di-omics/epigenomics-evals) | Can a published paper be turned into evaluation tasks for AI agents, each with controls that test its grader? | 6 tasks from 1 paper I co-first-authored, in LatchBio's public eval format; 43 of 43 scripted controls behave as expected. Independent work, not part of EpiBench. No person has reviewed the controls or the answer keys yet |
+| [agentic-science-evals](https://github.com/di-omics/agentic-science-evals) | Does the same method (tasks from a paper, each with controls that test its grader) carry over to other papers and other kinds of data? | 12 tasks from 3 more papers I co-authored, 4 per paper, in LatchBio's public eval format; 72 of 72 scripted controls behave as expected under 2 graders. 1 run per model and task (36 runs): Claude Opus 5.5 passed 12 of 12, Sonnet 5.5 11 of 12 and Haiku 5.5 6 of 12. The tasks were written with Opus 5.5, which may favor its own style of analysis, and the papers are public, so a model may recall them. Independent work, not affiliated with LatchBio. No person has reviewed the answer keys, the windows or the controls yet |
+| [lab-automation-evals](https://github.com/di-omics/lab-automation-evals) | Can an AI agent run lab work, not just analyze the data afterwards? | 6 liquid-handling tasks; in the 3 planning tasks the agent's robot plan runs on a simulated liquid handler and is graded by what ends up in the wells. 61 of 61 scripted controls behave as expected. 1 blind run per task by Claude Opus 5.5 passed all 6, so the tasks are fair but not yet hard. No person has reviewed the tasks or the keys yet |
+
+</details>
+
+<details>
+<summary><b>Reinforcement learning</b></summary>
 
 | Project | Question | Result so far |
 | --- | --- | --- |
 | [drugdev-gym](https://github.com/di-omics/drugdev-gym) | Can the context in bench scientists' heads be captured in a form a model can hill-climb on, with the reward proven true before it is scaled? | v0.1, 10 simulated environments. The reward teaches 30 of 62 scored rule-trap pairs outright and 27 more on average, and is blind to 5. Nothing has touched hardware, cells, or compounds |
 | [longevity-rl](https://github.com/di-omics/longevity-rl) | Does planning improve batch selection? Can a policy tell when simulated aging clocks are misleading? | 2 simulated benchmarks with a hidden truth. So far, 2-round planning finds no more hits than a greedy ranking (41.42 against 42.05 per campaign, over 100 campaigns), and the model-based policy does not beat the scripted reference (0.763 against 0.890 over 16 trials). [Batch results](https://github.com/di-omics/longevity-rl#few-shot-batch-selection) / [Clock results](https://github.com/di-omics/longevity-rl#aging-clock-benchmark) |
-| [sc-controls](https://github.com/di-omics/sc-controls) | Do a benchmark task's own controls separate when they are run as code? | 1 scBench task of 195, on the public copy of its data: the method the task notes call correct passes, and the per-cell t-test fails |
-| [epigenomics-evals](https://github.com/di-omics/epigenomics-evals) | Can a published paper be turned into evaluation tasks for AI agents, each with controls that test its grader? | 6 tasks from 1 paper I co-first-authored, in LatchBio's public eval format; 43 of 43 scripted controls behave as expected. Independent work, not part of EpiBench. No person has reviewed the controls or the answer keys yet |
-| [agentic-science-evals](https://github.com/di-omics/agentic-science-evals) | Does the same method (tasks from a paper, each with controls that test its grader) carry over to other papers and other kinds of data? | 12 tasks from 3 more papers I co-authored, 4 per paper, in LatchBio's public eval format; 72 of 72 scripted controls behave as expected under 2 graders. 1 run per model and task (36 runs): Claude Opus 5.5 passed 12 of 12, Sonnet 5.5 11 of 12 and Haiku 5.5 6 of 12. The tasks were written with Opus 5.5, which may favor its own style of analysis, and the papers are public, so a model may recall them. Independent work, not affiliated with LatchBio. No person has reviewed the answer keys, the windows or the controls yet |
-| [lab-automation-evals](https://github.com/di-omics/lab-automation-evals) | Can an AI agent run lab work, not just analyze the data afterwards? | 6 liquid-handling tasks; in the 3 planning tasks the agent's robot plan runs on a simulated liquid handler and is graded by what ends up in the wells. 61 of 61 scripted controls behave as expected. 1 blind run per task by Claude Opus 5.5 passed all 6, so the tasks are fair but not yet hard. No person has reviewed the tasks or the keys yet |
+
+</details>
+
+<details>
+<summary><b>Instrument simulations</b></summary>
+
+| Project | Question | Result so far |
+| --- | --- | --- |
 | [agentic-lcms-hplc-nmr](https://github.com/di-omics/agentic-lcms-hplc-nmr) | Can an agent ask for LC-MS, HPLC and NMR measurements through the vendor software and get back a result it can trust, without sending instrument parameters? | 1 simulated round ([run page](https://di-omics.github.io/agentic-lcms-hplc-nmr/demo/)): 4 hits through purity, plasma stability and NMR, with 4 faults planted on purpose (a swapped vial, 2 lost replies, a drifted shim). The swapped vial is not injected, a lost reply is found in the vendor queue so nothing runs twice, a batch that never arrives goes to a person, and the out-of-limit NMR spectrum is not used. 37 tests. Everything is simulated: the vendor call names and XML names are placeholders until bound to the licensed libraries, and nothing has run against real vendor software |
 | [plr-lab-world](https://github.com/di-omics/plr-lab-world) | How does software reach each instrument of a lab hall: already decoded in PyLabRobot, through the maker's SDK, or not yet decoded? | 9 simulated stations, 1 PyLabRobot example each. All 27 runs (9 stations x 3 cases: clean, lost reply, instrument error) are recorded and [replay step by step](https://di-omics.github.io/plr-lab-world/replay.html). Nothing here ran on a physical instrument, and every volume, position, temperature and timing is a made-up round number |
+
+</details>
+
+<details>
+<summary><b>Robotics and vision</b></summary>
+
+| Project | Question | Result so far |
+| --- | --- | --- |
 | [robot-lab-handling](https://github.com/di-omics/robot-lab-handling) | How far does a general robot model get on everyday lab handling when it is only told what to do? | In the first simulated batch, the frozen rules credited Dream-1 with 7 passes across 45 task-layout pairs. 2 of those passes depend on a reading choice ([deviations](https://github.com/di-omics/robot-lab-handling/blob/main/DEVIATIONS.md)): a handover the left hand never made, and a waste-bin pass on a retry after a refused instruction. All 18 layouts for the 6 plate tasks were scored as failures. On the 4 instrument-tending tasks added since, Dream-1 passed 0 of 12. |
 | [robot-lab-judge](https://github.com/di-omics/robot-lab-judge) | From camera pictures alone, can a vision model tell whether a robot's lab chore passed? | 475 simulated development scenes of 10 chores. Zero-shot, the best of 3 small open-weight models scores 0.65 balanced accuracy and is at a coin flip or below on every plate chore. A linear probe, a test of the pictures and not a judge, fitted on scenes from the same simulator, reaches 0.95, so the pictures hold the answer. The probe drops to between 0.70 and 0.81 when the pictures are lightly compressed, shifted by 3 pixels, or both. The sealed test split is unscored |
 

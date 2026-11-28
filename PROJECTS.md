@@ -2,17 +2,53 @@
 
 [Profile](https://github.com/di-omics) / [The argument behind the work](THESIS.md)
 
-[Scientific benchmarks](#scientific-benchmarks) / [Reinforcement learning and ML](#reinforcement-learning-and-ml) / [Robotics and vision](#robotics-and-vision) / [Autonomous labs](#autonomous-labs) / [Instruments and omics](#instruments-and-omics) / [Hackathons](#hackathons)
+| Browse | Sections |
+| --- | --- |
+| Lab systems | [Autonomous labs](#autonomous-labs) / [Instrument interfaces](#instrument-interfaces) / [Omics workflows](#omics-workflows) |
+| Models and evaluation | [Scientific benchmarks](#scientific-benchmarks) / [Reinforcement learning and ML](#reinforcement-learning-and-ml) / [Robotics and vision](#robotics-and-vision) |
+| Team projects | [Hackathons](#hackathons) |
+
+## Autonomous labs
+
+| Project | What you can inspect |
+| --- | --- |
+| [autonomous-lab](https://github.com/di-omics/autonomous-lab) | A 4-stage evaluation of whether a workflow can go from hypothesis to evidence. It identifies where the loop breaks. |
+| [agentic-lab-guide](https://github.com/di-omics/agentic-lab-guide) | A guide to agent-driven instruments, starting with the Hamilton STAR and STARlet in simulation. [Read the guide](https://di-omics.github.io/agentic-lab-guide/). |
+| [plr-lab-world](https://github.com/di-omics/plr-lab-world) | 9 simulated lab stations, 1 PyLabRobot example each, sorted by whether the instrument is already decoded, has a maker SDK, or still needs decoding. A [replay page](https://di-omics.github.io/plr-lab-world/replay.html) plays all 27 recorded simulated runs step by step. Nothing ran on a physical instrument. |
+
+<a name="instruments-and-omics"></a>
+
+## Instrument interfaces
+
+| Project | What you can inspect |
+| --- | --- |
+| [plr-mcp](https://github.com/di-omics/plr-mcp) | 4 instrument types exposed as MCP tools. Simulation by default; on a real liquid handler nothing moves until a tool call passes `home=true` or `confirm=true`. |
+| [agentic-lcms-hplc-nmr](https://github.com/di-omics/agentic-lcms-hplc-nmr) | The server exposes five MCP tools. The agent requests measurements by naming an approved method. A simulated HPLC, LC-MS and NMR run shows how the system handles lost replies and records operator decisions. [Simulated run](https://di-omics.github.io/agentic-lcms-hplc-nmr/demo/) / [M8ven scan report](https://m8ven.ai/mcp/di-omics/agentic-lcms-hplc-nmr). |
+| [el406-ai-backend](https://github.com/di-omics/el406-ai-backend/blob/main/el406_backend/README.md) | A simulated EL406 plate washer and dispenser runs plans built from approved recipes. The demo shows what happens when the instrument fails to acknowledge a command. |
+| [opentrons-drivers](https://github.com/di-omics/opentrons-drivers) | Drivers and a simulator for the OT-One, OT-2, and Flex, with tip-pickup calibration findings. |
+| [pylabrobot (fork)](https://github.com/di-omics/pylabrobot/tree/facsmelody-sorter) | The FACSMelody cell-sorter backend lives on the linked branch of my fork of the [upstream PyLabRobot SDK](https://github.com/PyLabRobot/pylabrobot). |
+| [plr-reverse-engineer](https://github.com/di-omics/plr-reverse-engineer) | Playbooks for 5 lab instruments without a published automation API, each with its own evidence and validation status. |
+
+## Omics workflows
+
+| Project | What you can inspect |
+| --- | --- |
+| [ot-flex-automation](https://github.com/di-omics/ot-flex-automation) | Deck movements and operator handoffs for sequencing on the Opentrons Flex. The public whole-genome and methylation profiles use water for motion tests. |
+| [fullstack-omics](https://github.com/di-omics/fullstack-omics) | Simulated single-cell RNA and whole-genome sequencing workflows from planning to analysis handoff. |
+| [omics-demos](https://github.com/di-omics/omics-demos) | Synthetic sequencing data with known answers for checking omics analyses. [Browse the demos](https://di-omics.github.io/omics-demos/). |
+| [plr-minimum-effective](https://github.com/di-omics/plr-minimum-effective) | A simulated study of unique sequencing reads per dollar, scored against a known optimum. |
+| [spatial-flow](https://github.com/di-omics/spatial-flow) | A synthetic spatial-biology lab demo for following specimen identity, reviewing images, and balancing batches. |
 
 ## Scientific benchmarks
 
 | Project | What you can inspect |
 | --- | --- |
-| [sc-zprime](https://github.com/di-omics/sc-zprime) | An independent grader reproduces published scBench and SpatialBench verdicts. Tracing the methods behind the answers shows where shortcuts earn credit. |
-| [sc-controls](https://github.com/di-omics/sc-controls) | Scripted positive and negative controls run on the public data for 1 scBench task and are graded against its published pass window. |
 | [epigenomics-evals](https://github.com/di-omics/epigenomics-evals) | 6 analysis decisions from a published epigenomics paper, written as agent tasks with controls for each grader. |
 | [agentic-science-evals](https://github.com/di-omics/agentic-science-evals) | 12 analysis decisions from 3 more published papers, written as agent tasks with controls for each grader, with the results of 1 run per task by each of 3 Claude models. |
 | [lab-automation-evals](https://github.com/di-omics/lab-automation-evals) | Liquid-handling tasks for AI agents. Robot plans run on a simulated liquid handler and are graded on what ends up in the wells, with controls for every grader and a plate-reader grader meant for the same plan on a real robot; so far it has graded only simulated reads. |
+| [sc-zprime](https://github.com/di-omics/sc-zprime) | An independent grader reproduces published scBench and SpatialBench verdicts. Tracing the methods behind the answers shows where shortcuts earn credit. |
+| [sc-controls](https://github.com/di-omics/sc-controls) | Scripted positive and negative controls run on the public data for 1 scBench task and are graded against its published pass window. |
+| [benchmarks](https://github.com/di-omics/benchmarks) | A July 2026 snapshot of six lab automation and omics projects. It records the metric, quality checks and pending evidence for each. |
 
 ## Reinforcement learning and ML
 
@@ -36,28 +72,6 @@
 | [awesome-wetlab-cv](https://github.com/di-omics/awesome-wetlab-cv) | A reading and tools list for lab computer vision, microscopy, and cell tracking. |
 | [robotics-devkit](https://github.com/di-omics/robotics-devkit) | Development tools and a project template for moving robot code through simulation and hardware testing. |
 
-## Autonomous labs
-
-| Project | What you can inspect |
-| --- | --- |
-| [autonomous-lab](https://github.com/di-omics/autonomous-lab) | A 4-stage evaluation of whether a workflow can go from hypothesis to evidence. It identifies where the loop breaks. |
-| [plr-mcp](https://github.com/di-omics/plr-mcp) | 4 instrument types exposed as MCP tools. Simulation by default; on a real liquid handler nothing moves until a tool call passes `home=true` or `confirm=true`. |
-| [agentic-lcms-hplc-nmr](https://github.com/di-omics/agentic-lcms-hplc-nmr) | LC-MS, HPLC and NMR as 5 MCP tools that work through the vendor software, with a hash-chained ledger and a person deciding when a lost reply cannot be resolved. Simulators stand in for the instruments, and the vendor call names are placeholders to bind at install. |
-| [plr-reverse-engineer](https://github.com/di-omics/plr-reverse-engineer) | Playbooks for 5 lab instruments without a published automation API, each with its own evidence and validation status. |
-| [plr-lab-world](https://github.com/di-omics/plr-lab-world) | 9 simulated lab stations, 1 PyLabRobot example each, sorted by whether the instrument is already decoded, has a maker SDK, or still needs decoding. A [replay page](https://di-omics.github.io/plr-lab-world/replay.html) plays all 27 recorded simulated runs step by step. Nothing ran on a physical instrument. |
-| [agentic-lab-guide](https://github.com/di-omics/agentic-lab-guide) | A guide to agent-driven instruments, starting with the Hamilton STAR and STARlet in simulation. [Read the guide](https://di-omics.github.io/agentic-lab-guide/). |
-
-## Instruments and omics
-
-| Project | What you can inspect |
-| --- | --- |
-| [opentrons-drivers](https://github.com/di-omics/opentrons-drivers) | Drivers and a simulator for the OT-One, OT-2, and Flex, with tip-pickup calibration findings. |
-| [ot-flex-automation](https://github.com/di-omics/ot-flex-automation) | Deck movements and operator handoffs for sequencing on the Opentrons Flex. The public whole-genome and methylation profiles use water for motion tests. |
-| [fullstack-omics](https://github.com/di-omics/fullstack-omics) | Simulated single-cell RNA and whole-genome sequencing workflows from planning to analysis handoff. |
-| [omics-demos](https://github.com/di-omics/omics-demos) | Synthetic sequencing data with known answers for checking omics analyses. [Browse the demos](https://di-omics.github.io/omics-demos/). |
-| [plr-minimum-effective](https://github.com/di-omics/plr-minimum-effective) | A simulated study of unique sequencing reads per dollar, scored against a known optimum. |
-| [spatial-flow](https://github.com/di-omics/spatial-flow) | A synthetic spatial-biology lab demo for following specimen identity, reviewing images, and balancing batches. |
-
 ## Hackathons
 
 | Project | What you can inspect |
@@ -65,5 +79,3 @@
 | Butterfly Effect (team project) | Won the past.dev challenge at the Iterate AI Research Hackathon, November 2026, for forecasting GPU rental prices. I contributed the critic that decided which changes to keep. [Watch the demo](https://www.youtube.com/watch?v=oh6KsCcu3P0). |
 | [bay-hack](https://github.com/di-omics/bay-hack) | TubeProof checks that a tube is open before allowing the next simulated liquid-handling step. [Try the walkthrough](https://di-omics.github.io/bay-hack/). |
 | [someplace](https://github.com/di-omics/someplace) | A concept and pitch page for a voice companion inside a generated world, from Hack with VoiceOS. |
-
-A cell-sorter backend for PyLabRobot lives on the [facsmelody-sorter branch](https://github.com/di-omics/pylabrobot/tree/facsmelody-sorter) of my fork of the [upstream SDK](https://github.com/PyLabRobot/pylabrobot).
