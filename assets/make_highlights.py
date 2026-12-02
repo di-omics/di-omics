@@ -14,15 +14,15 @@ OUT = pathlib.Path(__file__).resolve().parent
 # number, unit, two short lines, repository. Keep every number checkable
 # in the repository it names.
 TILES = [
+    ("16", "MCP tools",
+     ["for 4 lab instruments, on", "PyLabRobot, simulation first"],
+     "plr-mcp"),
     ("10", "environments",
      ["RL for drug development, each", "reward checked like an assay"],
      "drugdev-gym"),
     ("1,041", "of 1,041 verdicts",
      ["reproduced by an independent", "grader of 2 public benchmarks"],
      "sc-zprime"),
-    ("4", "instruments",
-     ["as agent-callable MCP tools,", "simulation by default"],
-     "plr-mcp"),
     ("4", "stages",
      ["of a closed loop, computed:", "it names which ones break"],
      "autonomous-lab"),
