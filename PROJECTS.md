@@ -23,8 +23,7 @@
 | Project | What you can inspect |
 | --- | --- |
 | [plr-mcp](https://github.com/di-omics/plr-mcp) | 4 instrument types exposed as MCP tools. Simulation by default; on a real liquid handler nothing moves until a tool call passes `home=true` or `confirm=true`. |
-| [agentic-lcms-hplc-nmr](https://github.com/di-omics/agentic-lcms-hplc-nmr) | The server exposes five MCP tools. The agent requests measurements by naming an approved method. A simulated HPLC, LC-MS and NMR run shows how the system handles lost replies and records operator decisions. [Simulated run](https://di-omics.github.io/agentic-lcms-hplc-nmr/demo/) / [M8ven scan report](https://m8ven.ai/mcp/di-omics/agentic-lcms-hplc-nmr). |
-| [el406-ai-backend](https://github.com/di-omics/el406-ai-backend/blob/main/el406_backend/README.md) | A simulated EL406 plate washer and dispenser runs plans built from approved recipes. The demo shows what happens when the instrument fails to acknowledge a command. |
+| [agentic-lcms-hplc-nmr](https://github.com/di-omics/agentic-lcms-hplc-nmr) | The server exposes 5 MCP tools. The agent requests measurements by naming an approved method. A simulated HPLC, LC-MS and NMR run shows how the system handles lost replies and records operator decisions. [Simulated run](https://di-omics.github.io/agentic-lcms-hplc-nmr/demo/). |
 | [opentrons-drivers](https://github.com/di-omics/opentrons-drivers) | Drivers and a simulator for the OT-One, OT-2, and Flex, with tip-pickup calibration findings. |
 | [pylabrobot (fork)](https://github.com/di-omics/pylabrobot/tree/facsmelody-sorter) | The FACSMelody cell-sorter backend lives on the linked branch of my fork of the [upstream PyLabRobot SDK](https://github.com/PyLabRobot/pylabrobot). |
 | [plr-reverse-engineer](https://github.com/di-omics/plr-reverse-engineer) | Playbooks for 5 lab instruments without a published automation API, each with its own evidence and validation status. |
@@ -48,8 +47,8 @@
 | [lab-automation-evals](https://github.com/di-omics/lab-automation-evals) | Liquid-handling tasks for AI agents. Robot plans run on a simulated liquid handler and are graded on what ends up in the wells, with controls for every grader and a plate-reader grader meant for the same plan on a real robot; so far it has graded only simulated reads. |
 | [sc-zprime](https://github.com/di-omics/sc-zprime) | An independent grader reproduces published scBench and SpatialBench verdicts. Tracing the methods behind the answers shows where shortcuts earn credit. |
 | [sc-controls](https://github.com/di-omics/sc-controls) | Scripted positive and negative controls run on the public data for 1 scBench task and are graded against its published pass window. |
-| [cellgemma-knockdown-check](https://github.com/di-omics/cellgemma-knockdown-check) | A pre-registered test of Google's open CellGemma model on 20 K562 gene knockdowns from the Virtual Cell Challenge's held-out lists, scored against real Perturb-seq data. It did not beat simple averages. |
-| [benchmarks](https://github.com/di-omics/benchmarks) | A July 2026 snapshot of six lab automation and omics projects. It records the metric, quality checks and pending evidence for each. |
+| [cellgemma-knockdown-check](https://github.com/di-omics/cellgemma-knockdown-check) | A test, planned and committed before the run, of Google's open CellGemma model on 20 K562 gene knockdowns from the Virtual Cell Challenge's held-out lists, scored against real Perturb-seq data. It did not beat simple averages. |
+| [benchmarks](https://github.com/di-omics/benchmarks) | July 2026 evaluation notes for 6 lab automation and omics projects. Its status labels date from July 2026; each project's own README is the current record. |
 
 ## Reinforcement learning and ML
 

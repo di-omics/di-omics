@@ -84,7 +84,7 @@ a single loop takes 4 things, and they fail independently:
 
 On the single-cell genomics reference workflow, all 4 currently break, for 4 different
 reasons. Collapsing that into a single autonomy percentage would hide which budget to spend.
-`autonomous-lab loop` computes it.
+[autonomous-lab](https://github.com/di-omics/autonomous-lab) computes it with `autonomous-lab loop`.
 
 ## The stack
 
