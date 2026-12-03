@@ -22,7 +22,7 @@
 
 | Project | What you can inspect |
 | --- | --- |
-| [plr-mcp](https://github.com/di-omics/plr-mcp) | 4 instrument types exposed as MCP tools. Simulation by default; on a real liquid handler nothing moves until a tool call passes `home=true` or `confirm=true`. |
+| [plr-mcp](https://github.com/di-omics/plr-mcp) | 16 MCP tools for 4 instrument types, on PyLabRobot. Simulation by default; on a real liquid handler nothing moves until a tool call passes `home=true` or `confirm=true`. With a run record on, a call retried under the same action ID runs at most once. |
 | [agentic-lcms-hplc-nmr](https://github.com/di-omics/agentic-lcms-hplc-nmr) | The server exposes 5 MCP tools. The agent requests measurements by naming an approved method. A simulated HPLC, LC-MS and NMR run shows how the system handles lost replies and records operator decisions. [Simulated run](https://di-omics.github.io/agentic-lcms-hplc-nmr/demo/). |
 | [opentrons-drivers](https://github.com/di-omics/opentrons-drivers) | Drivers and a simulator for the OT-One, OT-2, and Flex, with tip-pickup calibration findings. |
 | [pylabrobot (fork)](https://github.com/di-omics/pylabrobot/tree/facsmelody-sorter) | The FACSMelody cell-sorter backend lives on the linked branch of my fork of the [upstream PyLabRobot SDK](https://github.com/PyLabRobot/pylabrobot). |
