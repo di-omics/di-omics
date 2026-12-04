@@ -14,7 +14,7 @@
 | --- | --- |
 | [autonomous-lab](https://github.com/di-omics/autonomous-lab) | A 4-stage evaluation of whether a workflow can go from hypothesis to evidence. It identifies where the loop breaks. |
 | [agentic-lab-guide](https://github.com/di-omics/agentic-lab-guide) | A guide to agent-driven instruments, starting with the Hamilton STAR and STARlet in simulation. [Read the guide](https://di-omics.github.io/agentic-lab-guide/). |
-| [plr-lab-world](https://github.com/di-omics/plr-lab-world) | 9 simulated lab stations, 1 PyLabRobot example each, sorted by whether the instrument is already decoded, has a maker SDK, or still needs decoding. A [replay page](https://di-omics.github.io/plr-lab-world/replay.html) plays all 27 recorded simulated runs step by step. Nothing ran on a physical instrument. |
+| [plr-lab-world](https://github.com/di-omics/plr-lab-world) | 9 simulated lab stations, 1 example each, sorted by whether the instrument is already decoded in PyLabRobot, has a maker SDK, or still needs decoding. A [replay page](https://di-omics.github.io/plr-lab-world/replay.html) plays all 27 recorded simulated runs step by step, and a small cell-assay loop reuses 6 of the station simulators, with a Rhodamine B dye check ([watch a run](https://di-omics.github.io/plr-lab-world/loop.html)). Nothing ran on a physical instrument. |
 
 <a name="instruments-and-omics"></a>
 
@@ -64,7 +64,7 @@
 | Project | What you can inspect |
 | --- | --- |
 | [robot-lab-handling](https://github.com/di-omics/robot-lab-handling) | 2 simulated robot arms attempt everyday lab chores. The simulator scores where the labware ends up. |
-| [robot-lab-judge](https://github.com/di-omics/robot-lab-judge) | Vision models judge those chores from camera images. Development results include false passes, with the test split still sealed. |
+| [robot-lab-judge](https://github.com/di-omics/robot-lab-judge) | A small open-weight vision model judges those chores zero-shot from camera pictures and scores about a coin flip on the development scenes. The test split is still sealed. |
 | [robot-policy-evals](https://github.com/di-omics/robot-policy-evals) | A study plan for measuring how choosing and reporting a checkpoint on the same episodes biases its score. |
 | [liquid-policy-robustness](https://github.com/di-omics/liquid-policy-robustness) | A simulated robot-arm study comparing liquid neural networks, MLPs, and LSTMs under sensor noise. The noise sweep is pending. |
 | [plr-lab-robot](https://github.com/di-omics/plr-lab-robot) | A PyLabRobot arm simulator with eye-in-hand vision and checks on manipulation tasks. |
