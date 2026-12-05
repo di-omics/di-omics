@@ -7,7 +7,7 @@ Projects grouped by the 4 areas of the [profile](https://github.com/di-omics), t
 | Area | Sections |
 | --- | --- |
 | [Biology](#biology) | [Decisions from published papers](#decisions-from-published-papers) / [Model checks](#model-checks) / [Omics workflows](#omics-workflows) |
-| [Agentic analysis](#agentic-analysis) | [Benchmark checks](#benchmark-checks) |
+| [Agentic analysis](#agentic-analysis) | [Benchmark checks](#benchmark-checks) / [Experiment choice](#experiment-choice) |
 | [Lab automation](#lab-automation) | [Instrument interfaces](#instrument-interfaces) / [Autonomous labs](#autonomous-labs) / [Evals and evaluation notes](#evals-and-evaluation-notes) |
 | [Robotics](#robotics) | [Robot benchmarks and studies](#robot-benchmarks-and-studies) / [Simulation, vision and tools](#simulation-vision-and-tools) |
 | Also | [Reinforcement learning and ML](#reinforcement-learning-and-ml) / [Hackathons](#hackathons) |
@@ -48,6 +48,12 @@ Projects grouped by the 4 areas of the [profile](https://github.com/di-omics), t
 | [sc-zprime](https://github.com/di-omics/sc-zprime) | An independent grader reproduces published scBench and SpatialBench verdicts. Tracing the methods behind the answers shows where shortcuts earn credit. |
 | [sc-controls](https://github.com/di-omics/sc-controls) | Scripted positive and negative controls run on the public data for 1 scBench task and are graded against its published pass window. |
 
+### Experiment choice
+
+| Project | What you can inspect |
+| --- | --- |
+| [retest-or-explore](https://github.com/di-omics/retest-or-explore) | A replay benchmark for 1 choice in a screen: repeat a surprising reading or test something new. It replays a public drug screen in which every drug and cell line pair was read on 3 plates, and scores each rule on 20 cell lines it was not tuned on. v0: 1 agent run. |
+
 <a name="instruments-and-omics"></a>
 
 ## Lab automation
@@ -59,7 +65,7 @@ Projects grouped by the 4 areas of the [profile](https://github.com/di-omics), t
 | [plr-mcp](https://github.com/di-omics/plr-mcp) | 16 MCP tools for 4 instrument types, on PyLabRobot. Simulation by default; on a real liquid handler nothing moves until a tool call passes `home=true` or `confirm=true`. With a run record on, a call retried under the same action ID runs at most once. |
 | [agentic-lcms-hplc-nmr](https://github.com/di-omics/agentic-lcms-hplc-nmr) | The server exposes 5 MCP tools. The agent requests measurements by naming an approved method. A simulated HPLC, LC-MS and NMR run shows how the system handles lost replies and records operator decisions. [Simulated run](https://di-omics.github.io/agentic-lcms-hplc-nmr/demo/). |
 | [opentrons-drivers](https://github.com/di-omics/opentrons-drivers) | Drivers for the OT-One, OT-2 and Flex with a built-in simulator, plus tip-pickup calibration findings from a bench OT-One. Only the OT-One serial path has a recorded hardware run. |
-| [pylabrobot (fork)](https://github.com/di-omics/pylabrobot/tree/facsmelody-sorter) | The FACSMelody cell-sorter backend lives on the linked branch of my fork of the [upstream PyLabRobot SDK](https://github.com/PyLabRobot/pylabrobot). |
+| [pylabrobot (fork)](https://github.com/di-omics/pylabrobot/tree/facsmelody-sorter) | The FACSMelody cell-sorter backend lives on the linked branch of my fork of the [upstream PyLabRobot SDK](https://github.com/PyLabRobot/pylabrobot). It is tested without hardware, in dry-run and chatterbox modes, and has not yet been run against an instrument. |
 | [plr-reverse-engineer](https://github.com/di-omics/plr-reverse-engineer) | Playbooks for 5 lab instruments without a published automation API, each with its own evidence and validation status. |
 
 ### Autonomous labs
