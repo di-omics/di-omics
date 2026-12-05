@@ -13,7 +13,7 @@ I build agent tools for lab instruments, RL environments, evals and robot benchm
 <p>
 <a href="https://github.com/di-omics/epigenomics-evals"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/highlight-1-dark.svg"><img src="assets/highlight-1-light.svg" width="24%" alt="Biology: 12 analysis decisions from a paper I co-first-authored, as tasks for AI agents. epigenomics-evals"></picture></a>
 <a href="https://github.com/di-omics/sc-zprime"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/highlight-2-dark.svg"><img src="assets/highlight-2-light.svg" width="24%" alt="Agentic analysis: 1,041 of 1,041 verdicts reproduced by an independent grader of 2 public benchmarks. sc-zprime"></picture></a>
-<a href="https://github.com/di-omics/plr-mcp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/highlight-3-dark.svg"><img src="assets/highlight-3-light.svg" width="24%" alt="Lab automation: 16 MCP tools for 4 lab instruments, on PyLabRobot, simulation first. plr-mcp"></picture></a>
+<a href="https://github.com/di-omics/plr-mcp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/highlight-3-dark.svg"><img src="assets/highlight-3-light.svg" width="24%" alt="Lab automation: 16 MCP tools in 1 server for 4 lab instruments, on PyLabRobot, simulation first. plr-mcp"></picture></a>
 <a href="https://github.com/di-omics/robot-lab-handling"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/highlight-4-dark.svg"><img src="assets/highlight-4-light.svg" width="24%" alt="Robotics: 19 lab-handling tasks for 2 robot arms in simulation, with recorded model results. robot-lab-handling"></picture></a>
 </p>
 
@@ -21,20 +21,24 @@ I build agent tools for lab instruments, RL environments, evals and robot benchm
 
 ## 4 areas, 1 thread
 
-Each area has a benchmark, and each benchmark is itself checked with controls.
+Each area has a benchmark, and each benchmark is itself checked: with scripted controls, an independent regrade, or repeat runs.
 
-| Area | What is here | The benchmark that checks it | Ran on |
+| Area | What is here | How it is checked | Ran on |
 | --- | --- | --- | --- |
-| **[Biology](#biology)** | 24 analysis decisions from 4 papers I co-authored, and 53 bench rules for drug-development assays | Scripted correct and wrong analyses that each grader must tell apart, and traps that each break only 1 rule | Real public data, and simulated assays |
-| **[Agentic analysis](#agentic-analysis)** | An independent grader for 2 public agent benchmarks, and 3 Claude models run on 12 of my tasks | 1,041 of 1,041 published verdicts reproduced; 3 repeat runs split between pass and fail in 33 of 91 task-config pairs | Real public data |
-| **[Lab automation](#lab-automation)** | 16 MCP tools for 4 lab instruments on PyLabRobot, 5 more for HPLC, LC-MS and NMR, and a small cell-assay loop | 9 liquid-handling tasks with 100 scripted controls, and a dye check that brings runs misjudged after a silent pipetting fault from 100 of 100 to 6 of 100 | Simulation, plus 1 recorded hardware run of an OT-One driver ([opentrons-drivers](https://github.com/di-omics/opentrons-drivers)) |
-| **[Robotics](#robotics)** | 19 lab-handling tasks for 2 robot arms | Frozen scoring rules credited a general robot model with 7 passes in 45 task-layout pairs, then 0 in 12 | Simulation |
+| **[Biology](#biology)** | 24 analysis decisions from 4 papers I co-authored, and 53 bench rules (52 still drafts) in 10 simulated drug-development environments | Scripted correct and wrong analyses that each grader must tell apart, and traps that each break only 1 rule | Real public data, and simulated environments |
+| **[Agentic analysis](#agentic-analysis)** | An independent grader for 2 public agent benchmarks, and 3 Claude models run on 12 of my tasks | 1,041 of 1,041 published verdicts reproduced; on scBench, 3 repeat runs split between pass and fail in 33 of 91 task-config pairs | Real public data |
+| **[Lab automation](#lab-automation)** | A 16-tool MCP server for 4 lab instruments on PyLabRobot, 5 more tools for HPLC, LC-MS and NMR, and a small cell-assay loop | 9 liquid-handling tasks with 100 scripted controls, and a dye check that brings runs misjudged after a silent pipetting fault from 100 of 100 to 6 of 100 | Simulation; the hardware runs are listed below |
+| **[Robotics](#robotics)** | 19 lab-handling tasks for 2 robot arms | Each task's scoring is tested on a scripted correct run and on look-alike failures before any model runs; the frozen rules then credited a general robot model with 7 passes in 45 task-layout pairs, then 0 in 12 | Simulation |
 
-**What ran where.** Every public result here is simulated unless its README says otherwise. The run cards from supervised runs on physical instruments are kept privately, and no wet end-to-end biological result is claimed in these repositories yet.
+**What ran where**
+
+- **On real instruments:** a public [evidence manifest](https://github.com/di-omics/autonomous-lab/tree/main/evidence) records 13 operations that passed on a physical liquid handler, heater-shaker, thermocycler and plate reader with a person watching, none with liquid, and 1 plate-reader read that failed; the run cards are kept privately. The whole-genome deck choreography ran end to end on an Opentrons Flex ([ot-flex-automation](https://github.com/di-omics/ot-flex-automation)), and an OT-One driver's tip pickup was measured on a bench unit ([opentrons-drivers](https://github.com/di-omics/opentrons-drivers)). No wet end-to-end biological result is claimed in these repositories yet.
+- **On real public data:** the 24 paper decisions, the regrade of the 2 public agent benchmarks and the CellGemma test.
+- **In simulation only:** every other result here, unless its README says otherwise. That includes plr-mcp, the HPLC, LC-MS and NMR tools, the cell-assay loop, the liquid-handling tasks, the drug-development environments and both robot arms.
 
 ## Biology
 
-Bench knowledge, written down so that an agent or a reward can be graded against it.
+What a scientist knows at the bench and in the analysis, written down so that an agent, a reward or a model can be graded against it.
 
 **24 analysis decisions from 4 papers I co-authored, as evaluation tasks for AI agents**: 12 in [epigenomics-evals](https://github.com/di-omics/epigenomics-evals) and 12 in [agentic-science-evals](https://github.com/di-omics/agentic-science-evals), each with scripted controls that test its grader. The grading windows were set with those controls, and no held-out control is reported yet.
 
@@ -48,7 +52,7 @@ Given only the reward, a cross-entropy search over 11 dose-response settings end
 
 Both gaps have 95% intervals below 0, and the plan and scorer were committed before the run. It is a small test of an 8-bit copy on a laptop, not a replication of the model's own benchmark. [cellgemma-knockdown-check](https://github.com/di-omics/cellgemma-knockdown-check)
 
-Sequencing workflows written for robots are listed under [Omics workflows](PROJECTS.md#omics-workflows).
+Sequencing workflows for robots, and synthetic omics demos, are listed under [Omics workflows](PROJECTS.md#omics-workflows).
 
 ## Agentic analysis
 
@@ -58,7 +62,7 @@ AI agents graded on real analysis decisions, and the benchmarks that grade them 
 
 On differential expression, the per-cell rank test, which the task notes expect to fail, still landed inside the pass window in 13 of the 19 runs that used it. Run as code on the public data, that test passes or fails depending on 1 normalization setting. [sc-zprime](https://github.com/di-omics/sc-zprime) / [Controls run as code](https://github.com/di-omics/sc-controls)
 
-**On 12 of my own tasks, with 1 run per model and task, Claude Opus 5.5 passed 12 of 12, Sonnet 5.5 11 of 12 and Haiku 5.5 6 of 12.** 1 run each cannot tell 12 of 12 from 11 of 12, and 6 of the 12 tasks were passed by all 3 models. [Agent runs](https://github.com/di-omics/agentic-science-evals#agent-runs)
+**On 12 of my own tasks, with 1 run per model and task, Claude Opus 5.5 passed 12 of 12, Sonnet 5.5 11 of 12 and Haiku 5.5 6 of 12.** 2 of the Opus passes ran past the tasks' 15-minute limit, which was not enforced, so within it the counts are Sonnet 11, Opus 10 and Haiku 6. 1 run each cannot tell these apart, and 6 of the 12 tasks were passed by all 3 models. [Agent runs](https://github.com/di-omics/agentic-science-evals#agent-runs)
 
 ## Lab automation
 
@@ -125,6 +129,16 @@ Robot simulation, bench vision and tools are listed under [Robotics](PROJECTS.md
 </details>
 
 <details>
+<summary><b>Biology: reinforcement learning environments</b></summary>
+
+| Project | Question | Result so far |
+| --- | --- | --- |
+| [drugdev-gym](https://github.com/di-omics/drugdev-gym) | Can the context in bench scientists' heads be captured in a form a model can hill-climb on, with the reward proven true before it is scaled? | v0.1, 10 simulated environments. The reward teaches 30 of 62 scored rule-trap pairs outright and 27 more on average, and is blind to 5. No language-model results are published yet, and nothing has touched hardware, cells, or compounds |
+| [longevity-rl](https://github.com/di-omics/longevity-rl) | Does planning improve batch selection? Can a policy tell when simulated aging clocks are misleading? | 2 simulated benchmarks with a hidden truth. So far, 2-round planning finds no more hits than a greedy ranking (41.42 against 42.05 per campaign, over 100 campaigns), and the model-based policy does not beat the scripted reference (0.763 against 0.890 over 16 trials). [Batch results](https://github.com/di-omics/longevity-rl#few-shot-batch-selection) / [Clock results](https://github.com/di-omics/longevity-rl#aging-clock-benchmark) |
+
+</details>
+
+<details>
 <summary><b>Lab automation</b></summary>
 
 | Project | Question | Result so far |
@@ -142,15 +156,5 @@ Robot simulation, bench vision and tools are listed under [Robotics](PROJECTS.md
 | --- | --- | --- |
 | [robot-lab-handling](https://github.com/di-omics/robot-lab-handling) | How far does a general robot model get on everyday lab handling when it is only told what to do? | In the first simulated batch, the frozen rules credited Dream-1 with 7 passes across 45 task-layout pairs. 2 of those passes depend on a reading choice ([deviations](https://github.com/di-omics/robot-lab-handling/blob/main/DEVIATIONS.md)): a handover the left hand never made, and a waste-bin pass on a retry after a refused instruction. All 18 layouts for the 6 plate tasks were scored as failures. On the 4 instrument-tending tasks added since, Dream-1 passed 0 of 12. |
 | [robot-lab-judge](https://github.com/di-omics/robot-lab-judge) | From camera pictures alone, can a vision model tell whether a robot's lab chore passed? | 475 simulated development scenes of 10 chores. Zero-shot, a small open-weight model says PASS to most scenes, failed or not, and scores about a coin flip (0.47 to 0.51 balanced accuracy). A linear probe, a test of the pictures and not a judge, fitted on scenes from the same simulator, reaches 0.95, so the pictures hold the answer. The probe drops to between 0.70 and 0.81 when the pictures are lightly compressed, shifted by 3 pixels, or both. The sealed test split is unscored |
-
-</details>
-
-<details>
-<summary><b>Reinforcement learning</b></summary>
-
-| Project | Question | Result so far |
-| --- | --- | --- |
-| [drugdev-gym](https://github.com/di-omics/drugdev-gym) | Can the context in bench scientists' heads be captured in a form a model can hill-climb on, with the reward proven true before it is scaled? | v0.1, 10 simulated environments. The reward teaches 30 of 62 scored rule-trap pairs outright and 27 more on average, and is blind to 5. No language-model results are published yet, and nothing has touched hardware, cells, or compounds |
-| [longevity-rl](https://github.com/di-omics/longevity-rl) | Does planning improve batch selection? Can a policy tell when simulated aging clocks are misleading? | 2 simulated benchmarks with a hidden truth. So far, 2-round planning finds no more hits than a greedy ranking (41.42 against 42.05 per campaign, over 100 campaigns), and the model-based policy does not beat the scripted reference (0.763 against 0.890 over 16 trials). [Batch results](https://github.com/di-omics/longevity-rl#few-shot-batch-selection) / [Clock results](https://github.com/di-omics/longevity-rl#aging-clock-benchmark) |
 
 </details>

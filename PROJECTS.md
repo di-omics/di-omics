@@ -2,14 +2,14 @@
 
 [Profile](https://github.com/di-omics) / [The argument behind the work](THESIS.md)
 
-Projects grouped by the 4 areas of the [profile](https://github.com/di-omics).
+Projects grouped by the 4 areas of the [profile](https://github.com/di-omics), then 2 more sections: reinforcement learning and ML, and hackathons. The profile shows drugdev-gym and longevity-rl under Biology.
 
 | Area | Sections |
 | --- | --- |
-| [Biology](#biology) | [Decisions from published papers](#decisions-from-published-papers) / [Omics workflows](#omics-workflows) |
-| [Agentic analysis](#agentic-analysis) | [Benchmark and model checks](#benchmark-and-model-checks) |
-| [Lab automation](#lab-automation) | [Instrument interfaces](#instrument-interfaces) / [Autonomous labs](#autonomous-labs) / [Evals for lab agents](#evals-for-lab-agents) |
-| [Robotics](#robotics) | [Robot benchmarks](#robot-benchmarks) / [Simulation, vision and tools](#simulation-vision-and-tools) |
+| [Biology](#biology) | [Decisions from published papers](#decisions-from-published-papers) / [Model checks](#model-checks) / [Omics workflows](#omics-workflows) |
+| [Agentic analysis](#agentic-analysis) | [Benchmark checks](#benchmark-checks) |
+| [Lab automation](#lab-automation) | [Instrument interfaces](#instrument-interfaces) / [Autonomous labs](#autonomous-labs) / [Evals and evaluation notes](#evals-and-evaluation-notes) |
+| [Robotics](#robotics) | [Robot benchmarks and studies](#robot-benchmarks-and-studies) / [Simulation, vision and tools](#simulation-vision-and-tools) |
 | Also | [Reinforcement learning and ML](#reinforcement-learning-and-ml) / [Hackathons](#hackathons) |
 
 <a name="scientific-benchmarks"></a>
@@ -23,6 +23,12 @@ Projects grouped by the 4 areas of the [profile](https://github.com/di-omics).
 | [epigenomics-evals](https://github.com/di-omics/epigenomics-evals) | 12 analysis decisions from a published epigenomics paper, written as agent tasks with controls for each grader. |
 | [agentic-science-evals](https://github.com/di-omics/agentic-science-evals) | 12 analysis decisions from 3 more published papers, written as agent tasks with controls for each grader, with the results of 1 run per task by each of 3 Claude models. |
 
+### Model checks
+
+| Project | What you can inspect |
+| --- | --- |
+| [cellgemma-knockdown-check](https://github.com/di-omics/cellgemma-knockdown-check) | A test, planned and committed before the run, of Google's open CellGemma model on 20 K562 gene knockdowns from the Virtual Cell Challenge's held-out lists, scored against real Perturb-seq data. It did not beat simple averages. |
+
 ### Omics workflows
 
 | Project | What you can inspect |
@@ -35,13 +41,12 @@ Projects grouped by the 4 areas of the [profile](https://github.com/di-omics).
 
 ## Agentic analysis
 
-### Benchmark and model checks
+### Benchmark checks
 
 | Project | What you can inspect |
 | --- | --- |
 | [sc-zprime](https://github.com/di-omics/sc-zprime) | An independent grader reproduces published scBench and SpatialBench verdicts. Tracing the methods behind the answers shows where shortcuts earn credit. |
 | [sc-controls](https://github.com/di-omics/sc-controls) | Scripted positive and negative controls run on the public data for 1 scBench task and are graded against its published pass window. |
-| [cellgemma-knockdown-check](https://github.com/di-omics/cellgemma-knockdown-check) | A test, planned and committed before the run, of Google's open CellGemma model on 20 K562 gene knockdowns from the Virtual Cell Challenge's held-out lists, scored against real Perturb-seq data. It did not beat simple averages. |
 
 <a name="instruments-and-omics"></a>
 
@@ -65,7 +70,7 @@ Projects grouped by the 4 areas of the [profile](https://github.com/di-omics).
 | [agentic-lab-guide](https://github.com/di-omics/agentic-lab-guide) | A guide to agent-driven instruments, starting with the Hamilton STAR and STARlet in simulation. [Read the guide](https://di-omics.github.io/agentic-lab-guide/). |
 | [plr-lab-world](https://github.com/di-omics/plr-lab-world) | 9 simulated lab stations, 1 example each, sorted by whether the instrument is already decoded in PyLabRobot, has a maker SDK, or still needs decoding. A [replay page](https://di-omics.github.io/plr-lab-world/replay.html) plays all 27 recorded simulated runs step by step, and a small cell-assay loop reuses 6 of the station simulators, with a Rhodamine B dye check ([watch a run](https://di-omics.github.io/plr-lab-world/loop.html)). Nothing ran on a physical instrument. |
 
-### Evals for lab agents
+### Evals and evaluation notes
 
 | Project | What you can inspect |
 | --- | --- |
@@ -76,7 +81,7 @@ Projects grouped by the 4 areas of the [profile](https://github.com/di-omics).
 
 ## Robotics
 
-### Robot benchmarks
+### Robot benchmarks and studies
 
 | Project | What you can inspect |
 | --- | --- |

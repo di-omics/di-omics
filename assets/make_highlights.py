@@ -23,7 +23,7 @@ TILES = [
      ["reproduced by an independent", "grader of 2 public benchmarks"],
      "sc-zprime"),
     ("Lab automation", "16", "MCP tools",
-     ["for 4 lab instruments, on", "PyLabRobot, simulation first"],
+     ["in 1 server for 4 lab instruments,", "on PyLabRobot, simulation first"],
      "plr-mcp"),
     ("Robotics", "19", "lab-handling tasks",
      ["for 2 robot arms in simulation,", "with recorded model results"],
