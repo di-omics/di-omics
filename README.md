@@ -33,6 +33,7 @@ Each area has a benchmark, and each benchmark is itself checked: with scripted c
 **What ran where**
 
 - **On real instruments:** a public [evidence manifest](https://github.com/di-omics/autonomous-lab/tree/main/evidence) records 13 operations that passed on a physical liquid handler, heater-shaker, thermocycler and plate reader with a person watching, none with liquid, and 1 plate-reader read that failed; the run cards are kept privately. The whole-genome deck choreography ran end to end on an Opentrons Flex ([ot-flex-automation](https://github.com/di-omics/ot-flex-automation)), and an OT-One driver's tip pickup was measured on a bench unit ([opentrons-drivers](https://github.com/di-omics/opentrons-drivers)). No wet end-to-end biological result is claimed in these repositories yet.
+  - The automated biology lab at the top of this page: I built it at my last company, and its code and data stay there.
 - **On real public data:** the 24 paper decisions, the regrade of the 2 public agent benchmarks and the CellGemma test.
 - **In simulation only:** every other result here, unless its README says otherwise. That includes plr-mcp, the HPLC, LC-MS and NMR tools, the cell-assay loop, the liquid-handling tasks, the drug-development environments and both robot arms.
 
