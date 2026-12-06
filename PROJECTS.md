@@ -52,7 +52,7 @@ Projects grouped by the 4 areas of the [profile](https://github.com/di-omics), t
 
 | Project | What you can inspect |
 | --- | --- |
-| [retest-or-explore](https://github.com/di-omics/retest-or-explore) | A replay benchmark for 1 choice in a screen: repeat a surprising reading or test something new. It replays a public drug screen in which every drug and cell line pair was read on 3 plates, and scores each rule on 20 cell lines it was not tuned on. v0: 1 agent run. |
+| [retest-or-explore](https://github.com/di-omics/retest-or-explore) | A replay benchmark for 1 choice in a screen: repeat a surprising reading or test something new. It replays the drug and cell line pairs of a public drug screen that were read on all 3 replicate plates, and scores each rule on 20 cell lines the coding agent never saw. v0: 1 agent run. An RL pilot then scores a small trained policy on 60 more held-out lines, where the agent's revised rule still scores higher. |
 
 <a name="instruments-and-omics"></a>
 
@@ -64,7 +64,7 @@ Projects grouped by the 4 areas of the [profile](https://github.com/di-omics), t
 | --- | --- |
 | [plr-mcp](https://github.com/di-omics/plr-mcp) | 16 MCP tools for 4 instrument types, on PyLabRobot. Simulation by default; on a real liquid handler nothing moves until a tool call passes `home=true` or `confirm=true`. With a run record on, a call retried under the same action ID runs at most once. |
 | [agentic-lcms-hplc-nmr](https://github.com/di-omics/agentic-lcms-hplc-nmr) | The server exposes 5 MCP tools. The agent requests measurements by naming an approved method. A simulated HPLC, LC-MS and NMR run shows how the system handles lost replies and records operator decisions. [Simulated run](https://di-omics.github.io/agentic-lcms-hplc-nmr/demo/). |
-| [opentrons-drivers](https://github.com/di-omics/opentrons-drivers) | Drivers for the OT-One, OT-2 and Flex with a built-in simulator, plus tip-pickup calibration findings from a bench OT-One. Only the OT-One serial path has a recorded hardware run. |
+| [opentrons-drivers](https://github.com/di-omics/opentrons-drivers) | A control driver for Opentrons robots with a built-in simulator, plus tip-pickup calibration findings from a bench OT-One. Only the OT-One serial path has a recorded hardware run; the OT-2 and Flex path connects and identifies the robot but does not move it through the driver yet. |
 | [pylabrobot (fork)](https://github.com/di-omics/pylabrobot/tree/facsmelody-sorter) | The FACSMelody cell-sorter backend lives on the linked branch of my fork of the [upstream PyLabRobot SDK](https://github.com/PyLabRobot/pylabrobot). It is tested without hardware, in dry-run and chatterbox modes, and has not yet been run against an instrument. |
 | [plr-reverse-engineer](https://github.com/di-omics/plr-reverse-engineer) | Playbooks for 5 lab instruments without a published automation API, each with its own evidence and validation status. |
 
