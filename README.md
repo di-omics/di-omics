@@ -121,6 +121,10 @@ So far only written rules and a small trained policy have taken the test; no AI 
 
 2 more comparisons run on the same simulator, on IP-One only. A policy that learns from the wells it chose picked a better next well than the strongest written rule (decision cost 1.000 against 1.052 per case), but the same model trained on randomly chosen wells got 80% of that gain. Asked when a repeat is worth the well, it learned to avoid the retests that lose, not to find the ones that win: its retests beat the same number on random cases and added nothing over never retesting. [Next well](https://github.com/di-omics/star-assay-bench#next-well-a-second-comparison) / [When to retest](https://github.com/di-omics/star-assay-bench#when-to-retest-a-third-comparison)
 
+**An Opentrons Flex bench for a related call: is an unexpected dose response genuine or a handling error, and which 1 extra experiment would tell?** 10 protocols cover 4 receptor-signaling assays (IP-One, cAMP Gs and Gi, beta-arrestin) and a dyed-water dilution, with a seeded per-well simulator and a digital twin that replays each run. For all 10, the commands the Opentrons engine produces match the simulator's strokes one for one, so the twin replays what the robot will be sent.
+
+A policy sees the plate map, per-well camera volumes, a summary of the robot log and the reader data, makes the call and picks the extra experiment. On 128 held-out simulated cases, written rules score 0.844 and always answering "genuine" scores 0.621, against a ceiling of 1.0; the rules are right on 6 of the 8 kinds of case. No AI model has been run on it yet, and no protocol has run on a robot: the first real run will be a filmed dyed-water dilution. [flex-assay-bench](https://github.com/di-omics/flex-assay-bench)
+
 ## Robotics
 
 Robot arms on everyday lab handling, scored by where the labware ends up.
