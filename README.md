@@ -73,6 +73,8 @@ On 20 cell lines that a coding agent never saw, never repeating scored 0.150, re
 
 At 1,024 episodes, 2 of the 3 policies read half the library twice in 354 of their 360 campaigns, whatever the readings, and scored about the same as after 4,096 (0.302 and 0.306). So a high score here does not show that a policy learned when to retest. These scores use other cell lines and the shared prediction step, so they are not comparable with the ones above. [RL pilot](https://github.com/di-omics/retest-or-explore#rl-pilot) / [Full results](https://github.com/di-omics/retest-or-explore/blob/main/rl/out/results/RESULTS.md)
 
+A scaling run then retrained the same policy design from scratch, with 4 seeds on 275 cell lines, and scored it on 80 lines never used for testing before. After 16,384 training episodes it scored 0.305, up from 0.299 at 4,096 and still rising. That is above never retesting (0.282) and the fixed rule (0.293), and still below the agent's rule (0.313). [Scaling RL](https://github.com/di-omics/retest-or-explore#scaling-rl)
+
 ## Lab automation
 
 From an instrument to an agent-run experiment, in 5 steps.
@@ -116,6 +118,8 @@ In the 3 newest, the written protocol leaves out the QC checks a scientist would
 **A simulated Hamilton STARlet bench for 1 judgment call in receptor-signaling assays (HTRF IP-One and cAMP).** A plate comes back with 1 suspect well that could be real biology or a liquid fault built to look like it, and there is 1 extra well: repeat that condition or measure a new one. Every run sends the same commands and only the liquid goes wrong, so execution is graded on what ends up in the wells, not on the commands.
 
 So far only written rules and a small trained policy have taken the test; no AI agent has. On 2,000 simulated IP-One episodes, about half of them with a fault, repeating the suspect well and dropping the first reading beat the rule that repeats only what the instrument flags (error against 2 replicate plates: 63.9 against 81.4; lower is better). A written check for when to keep the first reading brought that to 61.6. A policy trained with reinforcement learning tied it on IP-One (61.3, mean of 4 seeds) and was about 3 points worse on cAMP. On healthy plates the flag rule did better, so the ranking depends on the assumed fault rate. Every reading is simulated: no real instrument or cells. [star-assay-bench](https://github.com/di-omics/star-assay-bench)
+
+2 more comparisons run on the same simulator, on IP-One only. A policy that learns from the wells it chose picked a better next well than the strongest written rule (decision cost 1.000 against 1.052 per case), but the same model trained on randomly chosen wells got 80% of that gain. Asked when a repeat is worth the well, it learned to avoid the retests that lose, not to find the ones that win: its retests beat the same number on random cases and added nothing over never retesting. [Next well](https://github.com/di-omics/star-assay-bench#next-well-a-second-comparison) / [When to retest](https://github.com/di-omics/star-assay-bench#when-to-retest-a-third-comparison)
 
 ## Robotics
 
