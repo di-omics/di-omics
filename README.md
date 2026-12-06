@@ -113,6 +113,10 @@ A Rhodamine B dye check before cells and again before results count brings that 
 
 In the 3 newest, the written protocol leaves out the QC checks a scientist would add, so the agent has to work out when to read the plate, on a simulated reader, and what to do when a read is off ([how a checkpoint is graded](https://github.com/di-omics/lab-automation-evals/blob/main/docs/CHECKPOINTS.md)). No agent has run those 3 yet. [lab-automation-evals](https://github.com/di-omics/lab-automation-evals)
 
+**A simulated Hamilton STARlet bench for 1 judgment call in receptor-signaling assays (HTRF IP-One and cAMP).** A plate comes back with 1 suspect well that could be real biology or a liquid fault built to look like it, and there is 1 extra well: repeat that condition or measure a new one. Every run sends the same commands and only the liquid goes wrong, so execution is graded on what ends up in the wells, not on the commands.
+
+So far only written rules and a small trained policy have taken the test; no AI agent has. On 2,000 simulated IP-One episodes, about half of them with a fault, repeating the suspect well and dropping the first reading beat the rule that repeats only what the instrument flags (error against 2 replicate plates: 63.9 against 81.4; lower is better). A written check for when to keep the first reading brought that to 61.6. A policy trained with reinforcement learning tied it on IP-One (61.3, mean of 4 seeds) and was about 3 points worse on cAMP. On healthy plates the flag rule did better, so the ranking depends on the assumed fault rate. Every reading is simulated: no real instrument or cells. [star-assay-bench](https://github.com/di-omics/star-assay-bench)
+
 ## Robotics
 
 Robot arms on everyday lab handling, scored by where the labware ends up.

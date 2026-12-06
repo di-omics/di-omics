@@ -81,6 +81,7 @@ Projects grouped by the 4 areas of the [profile](https://github.com/di-omics), t
 | Project | What you can inspect |
 | --- | --- |
 | [lab-automation-evals](https://github.com/di-omics/lab-automation-evals) | Liquid-handling tasks for AI agents. Robot plans run on a simulated liquid handler and are graded on what ends up in the wells, with controls for every grader and a plate-reader grader meant for the same plan on a real robot; so far it has graded only simulated reads. |
+| [star-assay-bench](https://github.com/di-omics/star-assay-bench) | A simulated Hamilton STARlet bench for 1 judgment call in HTRF IP-One and cAMP assays: after a suspect well, spend the 1 extra well on a repeat or on a new condition. Execution is graded well by well on what ends up in the wells, and the decision is scored against 2 blinded replicate plates. On IP-One a small trained RL policy tied a written rule; on cAMP it was about 3 points worse. No AI agent has taken the test yet. Every reading is simulated. |
 | [benchmarks](https://github.com/di-omics/benchmarks) | July 2026 evaluation notes for 6 lab automation and omics projects. Its status labels date from July 2026; each project's own README is the current record. |
 
 <a name="robotics-and-vision"></a>
