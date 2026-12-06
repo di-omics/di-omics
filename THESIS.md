@@ -58,8 +58,8 @@ have that expert orchestrate the automation rather than operate it.**
 
 That layer is the hard part, and it is hard for a specific reason. A written protocol is
 not what an experienced scientist does; it is the subset that survived being written down.
-The rest -- when a result is real, when a sample is still recoverable, when a clean-looking
-plate should be thrown away -- lives in 1 person's head, gets applied 100 times a week, and
+The rest (when a result is real, when a sample is still recoverable, when a clean-looking
+plate should be thrown away) lives in 1 person's head, gets applied 100 times a week, and
 is exactly what fails to transfer when a lab automates. Buying a better robot does not
 touch it.
 
@@ -68,6 +68,11 @@ checkable: thresholds that carry the basis they rest on, gates that refuse to fi
 their input is untrustworthy, failure modes that declare how they would be caught and get
 downgraded when that path does not exist, and benchmarks a robot must meet before it is
 trusted with a task. An operation nobody has benchmarked is untrusted by default.
+
+The smallest working piece of that layer here is in [plr-mcp](https://github.com/di-omics/plr-mcp),
+the repo the profile starts with. 1 of its 16 tools applies a scientist's written rule for when
+a dose-response curve needs a second plate and puts each call in the run record. The rule is
+scored on simulated screens. Plain code applies it today; no AI agent has been tested with it.
 
 ## 4 stages, not 1 number
 
@@ -91,6 +96,9 @@ reasons. Collapsing that into a single autonomy percentage would hide which budg
 An autonomous lab is not a single machine, and the pieces fail independently. This is the order
 they have to be built in, because each one is what makes the next one meaningful.
 
+The profile's [Lab automation](README.md#lab-automation) section walks the repos in 5 steps.
+This is the longer list of what a lab needs, whether or not a repo here covers it yet.
+
 **1 / Move it.** Multi-instrument orchestration and the arm that carries plates between
 boxes. Running 1 plate at a time wastes the instruments, so the moment a second enters, a set of
 constraints appears that no single-run report can see: 2 plates want the same liquid
@@ -104,13 +112,13 @@ it.
 
 **2 / See it, and know what seeing cannot do.** Deploy the best available vision, and be
 precise about its ceiling. `vision` sorts conditions into `visible`, `visible_indirect`, and
-`invisible` -- and that last boundary is a claim about **physics, not model quality**. No
+`invisible`, and that last boundary is a claim about **physics, not model quality**. No
 amount of training data separates a well of active enzyme from one of denatured enzyme,
 because the photons are identical.
 
 **3 / Gate what vision cannot reach.** This is the composition that makes the whole thing
 work, and it is why seeing and gating are one layer. Where a camera is physically
-incapable, an assay is the *only* remaining option -- a plate read, a bioanalyzer trace, a
+incapable, an assay is the *only* remaining option: a plate read, a bioanalyzer trace, a
 quantification step. So an invisible failure with no gate behind it is uncovered, and no CV
 budget will ever change that. Deploying a newer model has a ceiling, and the ceiling is
 computable in advance.
@@ -122,7 +130,7 @@ control loop.
 
 **5 / Keep it running.** Instruments wear, calibrations expire, consumables deplete. A
 schedule that ignores this is a schedule for the first week. The insurance question is not
-"when will it fail" -- predicting that needs reliability data nobody here has -- but *what
+"when will it fail" (predicting that needs reliability data nobody here has) but *what
 is this instrument currently entitled to be trusted with*, and does a planned campaign cross
 a service boundary mid-run. Nothing downstream repairs a plate that started before a
 calibration expired and finished after.
