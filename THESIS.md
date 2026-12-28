@@ -96,7 +96,7 @@ reasons. Collapsing that into a single autonomy percentage would hide which budg
 An autonomous lab is not a single machine, and the pieces fail independently. This is the order
 they have to be built in, because each one is what makes the next one meaningful.
 
-The profile's [Lab automation](README.md#lab-automation) section walks the repos in 5 steps.
+The [Lab automation](RESULTS.md#lab-automation) results walk the repos in 5 steps.
 This is the longer list of what a lab needs, whether or not a repo here covers it yet.
 
 **1 / Move it.** Multi-instrument orchestration and the arm that carries plates between
