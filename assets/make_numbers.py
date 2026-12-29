@@ -18,7 +18,7 @@ NUMBERS = [
     ("Lab automation", "286", "of 775 catalog entries",
      ["have a device route on paper,", "not a tested connection"], "autonomous-lab-instruments"),
     ("Robotics", "13 vs 6", "of 20 plates placed",
-     ["by 2 AI models on 2 simulated", "robot arms, 1 attempt per layout"], "robot-lab-handling"),
+     ["by 2 AI models on simulated arms,", "1 attempt per layout, p = 0.065"], "robot-lab-handling"),
     ("Biology", "12", "analysis decisions",
      ["from a paper I co-first-authored,", "as AI-drafted tasks, keys unreviewed"], "epigenomics-evals"),
     ("Agentic analysis", "33 of 91", "repeat cases disagreed",
@@ -28,7 +28,7 @@ NUMBERS = [
 # The phone version has room for 1 short line per number: the limit a reader must not miss.
 NARROW_NOTES = {
     "Lab automation": "have a device route on paper only",
-    "Robotics": "simulated, 1 attempt per layout",
+    "Robotics": "simulated, 1 try each, p = 0.065",
     "Biology": "AI-drafted, keys not yet reviewed",
     "Agentic analysis": "3 published scBench runs each",
 }
