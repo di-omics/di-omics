@@ -1,4 +1,4 @@
-"""Make the row of 4 numbers on the profile README: 1 checkable number per area.
+"""Make the row of 4 numbers on the profile README: 1 checkable result per area.
 
     python3 assets/make_numbers.py
 
@@ -15,15 +15,23 @@ OUT = pathlib.Path(__file__).resolve().parent
 
 # area, number, unit, 2 short lines, repository; in the order of the profile's sections
 NUMBERS = [
-    ("Lab automation", "16", "MCP tools",
-     ["in 1 server for 4 lab instruments,", "on PyLabRobot, simulation first"], "plr-mcp"),
-    ("Robotics", "19", "lab-handling tasks",
-     ["for 2 robot arms in simulation,", "with recorded model results"], "robot-lab-handling"),
+    ("Lab automation", "286", "of 775 catalog entries",
+     ["have a device route on paper,", "not a tested connection"], "autonomous-lab-instruments"),
+    ("Robotics", "13 vs 6", "of 20 plates placed",
+     ["by 2 AI models on 2 simulated", "robot arms, 1 attempt per layout"], "robot-lab-handling"),
     ("Biology", "12", "analysis decisions",
-     ["from a paper I co-first-authored,", "as tasks for AI agents"], "epigenomics-evals"),
-    ("Agentic analysis", "1,041", "of 1,041 verdicts",
-     ["reproduced by an independent", "grader of 2 public benchmarks"], "sc-zprime"),
+     ["from a paper I co-first-authored,", "as AI-drafted tasks, keys unreviewed"], "epigenomics-evals"),
+    ("Agentic analysis", "33 of 91", "repeat cases disagreed",
+     ["3 published runs each, on the 6", "public example tasks of scBench"], "sc-zprime"),
 ]
+
+# The phone version has room for 1 short line per number: the limit a reader must not miss.
+NARROW_NOTES = {
+    "Lab automation": "have a device route on paper only",
+    "Robotics": "simulated, 1 attempt per layout",
+    "Biology": "AI-drafted, keys not yet reviewed",
+    "Agentic analysis": "3 published scBench runs each",
+}
 
 LIGHT = {"line": "#d1d9e0", "ink": "#1f2328", "soft": "#59636e", "accent": "#5b7089"}
 DARK = {"line": "#3d444d", "ink": "#f0f6fc", "soft": "#9198a1", "accent": "#9fb3c8"}
@@ -59,16 +67,18 @@ def wide(colors):
 
 
 def narrow():
-    col, gap, row = 330, 40, 216
+    col, gap, row = 330, 40, 246
     body = ""
     for i, (area, number, unit, _, repo) in enumerate(NUMBERS):
+        note = NARROW_NOTES[area]
         x, y = (i % 2) * (col + gap), (i // 2) * row
         body += (
             f'<line class="line" x1="{x}" y1="{y + 1}" x2="{x + col}" y2="{y + 1}" stroke-width="2"/>'
             f'<text class="ink" x="{x}" y="{y + 40}" font-size="25" font-weight="400">{area}</text>'
             f'<text class="ink" x="{x - 4}" y="{y + 120}" font-size="84" font-weight="200">{number}</text>'
             f'<text class="accent" x="{x}" y="{y + 156}" font-size="26">{unit}</text>'
-            f'<text class="ink" x="{x}" y="{y + 188}" font-size="21" font-family="{MONO}" '
+            f'<text class="soft" x="{x}" y="{y + 186}" font-size="20">{note}</text>'
+            f'<text class="ink" x="{x}" y="{y + 218}" font-size="21" font-family="{MONO}" '
             f'font-weight="400">{repo}</text>')
     style = css(LIGHT) + "@media (prefers-color-scheme:dark){" + css(DARK) + "}"
     return svg(2 * col + gap, 2 * row - 14, style, body)
