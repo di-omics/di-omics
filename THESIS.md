@@ -47,7 +47,7 @@ Executing a protocol is the stage everyone measures. A lab that executes perfect
 | **Decide** | would anything notice when it goes wrong? | a way to detect the failures that destroy material |
 | **Record** | could it be proven and replayed afterwards? | barcodes, or an arm that reports its moves |
 
-On the single-cell genomics reference protocol, all 4 currently break, for 4 different reasons, and an unattended run reaches step 1 of 18 before it stops. Collapsing that into a single autonomy percentage would hide which budget to spend. [autonomous-lab](https://github.com/di-omics/autonomous-lab) computes it with `autonomous-lab loop single_cell_genomics`.
+On the single-cell genomics reference protocol, all 4 currently break, for 4 different reasons, and an unattended run would reach step 1 of 18 before it stops. Collapsing that into a single autonomy percentage would hide which budget to spend. [autonomous-lab](https://github.com/di-omics/autonomous-lab) computes it with `autonomous-lab loop single_cell_genomics`.
 
 ## The stack: 6 layers
 

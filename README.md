@@ -35,7 +35,7 @@ A 3D simulation, not a photo of a real lab: 5 proposed workcells that use 13 ins
 <p><b><a href="https://di-omics.github.io/robot-lab-handling/yam/">YAM benchmark</a></b><br>2 language models, Astra 6.3 and 6.2, are each given 2 simulated YAM robot arms and the same 20 plate layouts, 1 attempt each: 13 plates placed against 6 (p = 0.065). Neither passed any of 18 exploratory handoff and dexterity trials unaided.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://di-omics.github.io/plr-lab-world/loop.html"><img src="assets/loop-dye-check.jpg" alt="In vitro lab in the loop card: in simulation, with 1 pipetting channel 40% low, runs that misjudge a compound family: 100 of 100 with plate controls only, 6 of 100 with a dye check. Chart: the error of the loop's statistical model for that family stays at -0.18 pEC50 over 3 rounds with plate controls only and at 0.00 with the dye check"></a>
+<a href="https://di-omics.github.io/plr-lab-world/loop.html"><img src="assets/loop-dye-check.jpg" alt="In vitro lab in the loop card: in simulation, with 1 pipetting channel 40% low, runs that misjudge a compound family: 100 of 100 with plate controls only, 6 of 100 with a dye check. Chart: the error of the loop's statistical model for that family, averaged over 100 runs, stays at -0.18 pEC50 over 3 rounds with plate controls only and at 0.00 with the dye check. Bands are 3 of the model's own standard deviations"></a>
 <p><b><a href="https://di-omics.github.io/plr-lab-world/loop.html">In vitro lab in the loop</a></b><br>A fixed script with a small statistical model, not a language model, runs a simulated cell lab. 1 pipetting channel serves every compound of 1 family. When a planted fault makes it deliver 40% too little, the plate's usual quality checks still pass, and the loop misjudges a compound family in 100 of 100 runs. With a dye check, 6 of 100, about as often as when nothing is wrong.</p>
 </td>
 </tr>
@@ -58,7 +58,7 @@ uv run plr-mcp-slice   # 1 simulated transfer over MCP, then again with the repl
 
 **On real public data:** [24 analysis decisions from 4 papers](RESULTS.md#biology), written as tasks; [2 public agent benchmarks](https://github.com/di-omics/sc-zprime), regraded; [1 of their tasks](https://github.com/di-omics/sc-controls), with its right and wrong methods run as code; [an open cell model](https://github.com/di-omics/cellgemma-knockdown-check), tested on 20 gene knockdowns; and [a public drug screen](https://github.com/di-omics/retest-or-explore), replayed.
 
-**In simulation only:** every other instrument, robot and assay result in these repositories. 1 simulated plate reader in the instrument hall is also compared with [real reader records](https://github.com/di-omics/autonomous-lab-instruments/blob/main/instrument-twins/scorecard/bmg_clariostar_fidelity.md) published by a third party. [The full record](RESULTS.md#what-ran-where)
+**In simulation only:** every other instrument, robot and assay result in these repositories. 1 simulated plate reader in the instrument hall takes its readout from 1 [real reader record](https://github.com/di-omics/autonomous-lab-instruments/blob/main/instrument-twins/scorecard/bmg_clariostar_fidelity.md) and is also compared with a second, both published by a third party. That is not a hardware validation. [The full record](RESULTS.md#what-ran-where)
 
 ## 4 areas, 1 thread
 

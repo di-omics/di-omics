@@ -30,7 +30,7 @@ NARROW_NOTES = {
     "Lab automation": "have a device route on paper only",
     "Robotics": "simulated, 1 try each, p = 0.065",
     "Biology": "AI-drafted, keys not yet reviewed",
-    "Agentic analysis": "3 published scBench runs each",
+    "Agentic analysis": "published runs on 6 scBench tasks",
 }
 
 LIGHT = {"line": "#d1d9e0", "ink": "#1f2328", "soft": "#59636e", "accent": "#5b7089"}
